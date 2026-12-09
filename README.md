@@ -8,7 +8,15 @@ App 通过下面的 raw 地址读取推荐清单（无需登录、纯静态）�
 https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/plugins.json
 ```
 
-> 国内网络访问 `raw.githubusercontent.com` 可能不稳定；App 已做失败提示与重试，也可在「插件管理 → 推荐源地址」里换成镜像/自定义地址。
+> 国内网络访问 `raw.githubusercontent.com` 可能不稳定（实测有被 RST / 连接超时的情况）；App 已做失败提示与重试，也可在「插件管理 → 推荐源地址」里换成镜像/自定义地址。
+>
+> 实测可用的 jsDelivr 镜像（内容与本仓库 `main` 分支一致）：
+>
+> ```
+> https://cdn.jsdelivr.net/gh/gudianxingkongmeng/manting-ohos@main/plugins/plugins.json
+> ```
+>
+> 注意：镜像只解决「清单本身」的读取；清单里每个源文件的 `url` 指向 raw，若当前网络封 raw，安装单个源时仍会失败。此时可把 `url` 换成对应镜像地址（`https://cdn.jsdelivr.net/gh/gudianxingkongmeng/manting-ohos@main/plugins/native/xxx.json`），App 安装时会按内容嗅探，不受域名影响。
 
 ## 目录层级
 

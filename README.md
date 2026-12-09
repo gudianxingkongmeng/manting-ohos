@@ -2,21 +2,22 @@
 
 一个 HarmonyOS NEXT 的广播听书软件 ——「漫听时光」（bundleName `com.manting.fmradio`）的公开资源仓库：托管**推荐插件清单**与插件源文件，同时为以后放 App 源码预留位置。
 
-App 通过下面的 raw 地址读取推荐清单（无需登录、纯静态）：
+App 通过下面的地址读取推荐清单（无需登录、纯静态）。**主用 jsDelivr CDN，raw 为备用**：
 
 ```
+# 主用（默认）：jsDelivr 镜像，国内更稳定
+https://cdn.jsdelivr.net/gh/gudianxingkongmeng/manting-ohos@main/plugins/plugins.json
+
+# 备用：GitHub raw 直连
 https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/plugins.json
 ```
 
-> 国内网络访问 `raw.githubusercontent.com` 可能不稳定（实测有被 RST / 连接超时的情况）；App 已做失败提示与重试，也可在「插件管理 → 推荐源地址」里换成镜像/自定义地址。
->
-> 实测可用的 jsDelivr 镜像（内容与本仓库 `main` 分支一致）：
->
-> ```
-> https://cdn.jsdelivr.net/gh/gudianxingkongmeng/manting-ohos@main/plugins/plugins.json
-> ```
->
-> 注意：镜像只解决「清单本身」的读取；清单里每个源文件的 `url` 指向 raw，若当前网络封 raw，安装单个源时仍会失败。此时可把 `url` 换成对应镜像地址（`https://cdn.jsdelivr.net/gh/gudianxingkongmeng/manting-ohos@main/plugins/native/xxx.json`），App 安装时会按内容嗅探，不受域名影响。
+> **主用 jsDelivr，raw 为备。**
+> - `plugins.json` 里的每个 `url` 都指向 jsDelivr（`https://cdn.jsdelivr.net/gh/gudianxingkongmeng/manting-ohos@main/plugins/native/xxx.json`），安装单个源同样走 CDN。
+> - jsDelivr 对 `main` 分支有缓存（约 12 小时），刚 push 的改动可能稍晚生效；需要立刻生效时把地址里的 `@main` 换成 commit SHA，或临时改用 raw。
+> - 国内网络访问 `raw.githubusercontent.com` 常被 RST / 连接超时（实测），因此 raw 只作备用。
+> - App 侧已做**双向镜像回退**：请求 `raw.githubusercontent.com` 失败会自动换 `cdn.jsdelivr.net/gh/...@main/...`，反之亦然；两种形式都失败才报错，日志会打 `mirror fallback: <from> -> <to>`。
+> - 也可以在「插件管理 → 推荐源地址」里填任意 https 直链（App 按内容嗅探，不依赖域名）。
 
 ## 目录层级
 
@@ -24,7 +25,7 @@ https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/p
 manting-ohos/
 ├── app/                       # 以后放 App 源码（本次留 .gitkeep，暂为空）
 ├── plugins/
-│   ├── plugins.json           # 推荐清单（App 读这个 raw）
+│   ├── plugins.json           # 推荐清单（App 默认读 jsDelivr 镜像）
 │   ├── native/*.json          # 原生源规则（16 个，均已实测可用）
 │   ├── ssts/*.js              # ssts 脚本（暂时空，留 .gitkeep）
 │   └── mf/*.js                # musicfree 脚本（暂时空，留 .gitkeep）
@@ -47,7 +48,7 @@ manting-ohos/
     {
       "name": "有听网",
       "description": "听书站点，分类 / 搜索 / 章节 / 播放全链路",
-      "url": "https://raw.githubusercontent.com/.../plugins/native/youting.json",
+      "url": "https://cdn.jsdelivr.net/gh/gudianxingkongmeng/manting-ohos@main/plugins/native/youting.json",
       "type": "native",
       "version": "1"
     }
@@ -59,7 +60,7 @@ manting-ohos/
 |---|---|---|
 | `name` | 是 | 展示名；App 也用它判断「是否已安装」 |
 | `description` | 否 | 一行简介 |
-| `url` | 是 | 规则原文直链（本仓库 raw、任意 https 直链，或 App 内置 `rawfile://...`） |
+| `url` | 是 | 规则原文直链。默认写 jsDelivr（`https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/plugins/native/<file>.json`），raw 作备用；也支持任意 https 直链与 App 内置 `rawfile://...` |
 | `type` | 否 | `native` / `mf` / `ssts` / `zip`，仅用于展示与文案，安装时按内容嗅探 |
 | `version` | 否 | 规则版本，便于以后做升级提示（当前 App 不强校验） |
 
@@ -92,9 +93,10 @@ manting-ohos/
 
 ## 如何更新清单
 
-1. 新增规则：放到 `plugins/native/<ascii-name>.json`，并在 `plugins.json` 里加一项（`name` 必须唯一）。
+1. 新增规则：放到 `plugins/native/<ascii-name>.json`，并在 `plugins.json` 里加一项（`name` 必须唯一；`url` 用 jsDelivr 形式 `https://cdn.jsdelivr.net/gh/gudianxingkongmeng/manting-ohos@main/plugins/native/<ascii-name>.json`）。
 2. 修改已有规则：直接覆盖同名文件（文件名即稳定标识，**不要改名**，否则 App 会当成新插件再装一份）。
 3. 提交并 push 到 `main`；App 下次进入「插件管理」或点「重试」即可看到新清单。
+   - jsDelivr 对 `main` 有约 12 小时缓存，push 后立即验收可先看 raw（`https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/...`），或把地址里的 `@main` 换成 commit SHA 强制刷新。
 
 ## 免责声明
 

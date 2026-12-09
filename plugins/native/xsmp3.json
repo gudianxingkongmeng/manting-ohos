@@ -1,0 +1,260 @@
+{
+  "sourceFormat": "native",
+  "version": 1,
+  "name": "相声随身听",
+  "url": "https://www.xsmp3.com",
+  "group": "相声",
+  "type": "audio",
+  "enabled": true,
+  "enabledExplore": true,
+  "comment": "相声随身听（xsmp3.com）· 原生版。分类页和文章页完全静态HTML，APlayer脚本内含音频直链。站点限流严（连续访问拒绝）。",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+  },
+  "lib": "fn xsTracks(raw) { let s = str(raw); let names = matchAll(s, 'name:\\\\s*\"([^\"]*)\"', 1); let urls = matchAll(s, 'url:\\\\s*\"([^\"]+)\"', 1); let n = len(names) < len(urls) ? len(names) : len(urls); return map(range(n), i => ({name: get(names, i), url: get(urls, i)})); }",
+  "explore": {
+    "menus": [
+      {
+        "title": "全部",
+        "url": "https://www.xsmp3.com/gdg.html"
+      },
+      {
+        "title": "郭德纲单口",
+        "url": "https://www.xsmp3.com/gdg-dk.html"
+      },
+      {
+        "title": "郭德纲于谦",
+        "url": "https://www.xsmp3.com/gdg-yq.html"
+      },
+      {
+        "title": "郭德纲张文顺",
+        "url": "https://www.xsmp3.com/gdg-zws.html"
+      },
+      {
+        "title": "郭德纲李菁",
+        "url": "https://www.xsmp3.com/gdg-lj.html"
+      },
+      {
+        "title": "郭德纲徐德亮",
+        "url": "https://www.xsmp3.com/gdg-xdl.html"
+      },
+      {
+        "title": "郭德纲何云伟",
+        "url": "https://www.xsmp3.com/gdg-hyw.html"
+      },
+      {
+        "title": "郭德纲曹云金",
+        "url": "https://www.xsmp3.com/gdg-cyj.html"
+      },
+      {
+        "title": "郭德纲王玥波",
+        "url": "https://www.xsmp3.com/gdg-wyb.html"
+      },
+      {
+        "title": "郭德纲王文林",
+        "url": "https://www.xsmp3.com/gdg-wwl.html"
+      },
+      {
+        "title": "全部",
+        "url": "https://www.xsmp3.com/dys.html"
+      },
+      {
+        "title": "德云社精选",
+        "url": "https://www.xsmp3.com/dys-jx.html"
+      },
+      {
+        "title": "高峰",
+        "url": "https://www.xsmp3.com/dys-gf.html"
+      },
+      {
+        "title": "岳云鹏",
+        "url": "https://www.xsmp3.com/dys-yyp.html"
+      },
+      {
+        "title": "郭麒麟",
+        "url": "https://www.xsmp3.com/dys-gql.html"
+      },
+      {
+        "title": "张鹤伦",
+        "url": "https://www.xsmp3.com/dys-zhl.html"
+      },
+      {
+        "title": "孟鹤堂",
+        "url": "https://www.xsmp3.com/dys-mht.html"
+      },
+      {
+        "title": "徐德亮王文林",
+        "url": "https://www.xsmp3.com/xdl-wwl.html"
+      },
+      {
+        "title": "何云伟李菁",
+        "url": "https://www.xsmp3.com/hyw-lj.html"
+      },
+      {
+        "title": "曹云金刘云天",
+        "url": "https://www.xsmp3.com/cyj-lyt.html"
+      },
+      {
+        "title": "全部",
+        "url": "https://www.xsmp3.com/xsmj.html"
+      },
+      {
+        "title": "马三立",
+        "url": "https://www.xsmp3.com/msl.html"
+      },
+      {
+        "title": "侯宝林",
+        "url": "https://www.xsmp3.com/hbl.html"
+      },
+      {
+        "title": "刘宝瑞",
+        "url": "https://www.xsmp3.com/lbr.html"
+      },
+      {
+        "title": "马季",
+        "url": "https://www.xsmp3.com/mj.html"
+      },
+      {
+        "title": "侯耀文",
+        "url": "https://www.xsmp3.com/hyw.html"
+      },
+      {
+        "title": "师胜杰",
+        "url": "https://www.xsmp3.com/ssj.html"
+      },
+      {
+        "title": "姜昆",
+        "url": "https://www.xsmp3.com/jk.html"
+      },
+      {
+        "title": "马志明",
+        "url": "https://www.xsmp3.com/mzm.html"
+      },
+      {
+        "title": "杨振华",
+        "url": "https://www.xsmp3.com/yzh.html"
+      },
+      {
+        "title": "苏文茂",
+        "url": "https://www.xsmp3.com/swm.html"
+      },
+      {
+        "title": "王谦祥",
+        "url": "https://www.xsmp3.com/wqx.html"
+      },
+      {
+        "title": "高英培",
+        "url": "https://www.xsmp3.com/gyp.html"
+      },
+      {
+        "title": "李伯祥",
+        "url": "https://www.xsmp3.com/lbx.html"
+      },
+      {
+        "title": "郭全宝",
+        "url": "https://www.xsmp3.com/gqb.html"
+      },
+      {
+        "title": "郭荣起",
+        "url": "https://www.xsmp3.com/grq.html"
+      },
+      {
+        "title": "郝爱民",
+        "url": "https://www.xsmp3.com/ham.html"
+      },
+      {
+        "title": "李增瑞",
+        "url": "https://www.xsmp3.com/lzr.html"
+      },
+      {
+        "title": "常贵田",
+        "url": "https://www.xsmp3.com/cgt.html"
+      },
+      {
+        "title": "李金斗",
+        "url": "https://www.xsmp3.com/ljd.html"
+      },
+      {
+        "title": "张寿臣",
+        "url": "https://www.xsmp3.com/zsc.html"
+      },
+      {
+        "title": "刘文亨",
+        "url": "https://www.xsmp3.com/lwh.html"
+      },
+      {
+        "title": "魏文亮",
+        "url": "https://www.xsmp3.com/wwl.html"
+      },
+      {
+        "title": "常宝霆",
+        "url": "https://www.xsmp3.com/cbt.html"
+      },
+      {
+        "title": "赵振铎",
+        "url": "https://www.xsmp3.com/zzd.html"
+      },
+      {
+        "title": "佟有为",
+        "url": "https://www.xsmp3.com/tyw.html"
+      },
+      {
+        "title": "马敬伯",
+        "url": "https://www.xsmp3.com/mjb.html"
+      },
+      {
+        "title": "于宝林",
+        "url": "https://www.xsmp3.com/ybl.html"
+      },
+      {
+        "title": "奇志大兵",
+        "url": "https://www.xsmp3.com/qzdb.html"
+      },
+      {
+        "title": "刘伟",
+        "url": "https://www.xsmp3.com/lw.html"
+      },
+      {
+        "title": "牛群",
+        "url": "https://www.xsmp3.com/nq.html"
+      },
+      {
+        "title": "赵伟洲",
+        "url": "https://www.xsmp3.com/zwz.html"
+      },
+      {
+        "title": "最新更新",
+        "url": "https://www.xsmp3.com/page/1.html"
+      },
+      {
+        "title": "相声新势力",
+        "url": "https://www.xsmp3.com/xsxsl.html"
+      },
+      {
+        "title": "青曲社",
+        "url": "https://www.xsmp3.com/qqs.html"
+      }
+    ],
+    "list": ".post_list_li",
+    "fields": {
+      "name": "h2 a@text",
+      "bookUrl": "h2 a@href",
+      "author": ".fenli a@text",
+      "intro": ".postfoot @text"
+    }
+  },
+  "toc": {
+    "list": "= xsTracks(str(body))",
+    "fields": {
+      "title": "$.name",
+      "url": "$.url"
+    }
+  },
+  "content": {
+    "audio": "= chapter.url",
+    "mediaHeaders": {
+      "Referer": "https://www.xsmp3.com/"
+    },
+    "cfWarm": true
+  }
+}

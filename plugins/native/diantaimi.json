@@ -1,0 +1,244 @@
+{
+  "sourceFormat": "native-audio",
+  "version": 2,
+  "name": "电台迷",
+  "url": "https://www.diantaiwang.com",
+  "group": "广播",
+  "type": "station",
+  "enabled": true,
+  "enabledExplore": true,
+  "comment": "diantaiwang.com 全国广播电台直播（GBK 站点，来自随身听书 Sources-v5.4「电台迷」）。分类页列电台 → 电台页 /radio/xxx.html 里的 <audio src> 就是直播流。",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Referer": "https://www.diantaiwang.com/"
+  },
+  "explore": {
+    "menus": [
+      {
+        "title": "央广",
+        "url": "https://www.diantaiwang.com/yangguang/"
+      },
+      {
+        "title": "北京",
+        "url": "https://www.diantaiwang.com/beijing/"
+      },
+      {
+        "title": "天津",
+        "url": "https://www.diantaiwang.com/tianjin/"
+      },
+      {
+        "title": "上海",
+        "url": "https://www.diantaiwang.com/shanghai/"
+      },
+      {
+        "title": "重庆",
+        "url": "https://www.diantaiwang.com/chongqing/"
+      },
+      {
+        "title": "湖南",
+        "url": "https://www.diantaiwang.com/hunan/"
+      },
+      {
+        "title": "湖北",
+        "url": "https://www.diantaiwang.com/hubei/"
+      },
+      {
+        "title": "广东",
+        "url": "https://www.diantaiwang.com/guangdong/"
+      },
+      {
+        "title": "广西",
+        "url": "https://www.diantaiwang.com/guangxi/"
+      },
+      {
+        "title": "海南",
+        "url": "https://www.diantaiwang.com/hainan/"
+      },
+      {
+        "title": "江苏",
+        "url": "https://www.diantaiwang.com/jiangsu/"
+      },
+      {
+        "title": "浙江",
+        "url": "https://www.diantaiwang.com/zhejiang/"
+      },
+      {
+        "title": "安徽",
+        "url": "https://www.diantaiwang.com/anhui/"
+      },
+      {
+        "title": "福建",
+        "url": "https://www.diantaiwang.com/fujian/"
+      },
+      {
+        "title": "江西",
+        "url": "https://www.diantaiwang.com/jiangxi/"
+      },
+      {
+        "title": "河南",
+        "url": "https://www.diantaiwang.com/henan/"
+      },
+      {
+        "title": "河北",
+        "url": "https://www.diantaiwang.com/hebei/"
+      },
+      {
+        "title": "山西",
+        "url": "https://www.diantaiwang.com/shanxi/"
+      },
+      {
+        "title": "山东",
+        "url": "https://www.diantaiwang.com/shandong/"
+      },
+      {
+        "title": "内蒙古",
+        "url": "https://www.diantaiwang.com/neimenggu/"
+      },
+      {
+        "title": "辽宁",
+        "url": "https://www.diantaiwang.com/liaoning/"
+      },
+      {
+        "title": "吉林",
+        "url": "https://www.diantaiwang.com/jilin/"
+      },
+      {
+        "title": "黑龙江",
+        "url": "https://www.diantaiwang.com/heilongjiang/"
+      },
+      {
+        "title": "四川",
+        "url": "https://www.diantaiwang.com/sichuan/"
+      },
+      {
+        "title": "贵州",
+        "url": "https://www.diantaiwang.com/guizhou/"
+      },
+      {
+        "title": "云南",
+        "url": "https://www.diantaiwang.com/yunnan/"
+      },
+      {
+        "title": "陕西",
+        "url": "https://www.diantaiwang.com/shan-xi/"
+      },
+      {
+        "title": "甘肃",
+        "url": "https://www.diantaiwang.com/gansu/"
+      },
+      {
+        "title": "宁夏",
+        "url": "https://www.diantaiwang.com/ningxia/"
+      },
+      {
+        "title": "青海",
+        "url": "https://www.diantaiwang.com/qinghai/"
+      },
+      {
+        "title": "新疆",
+        "url": "https://www.diantaiwang.com/xinjiang/"
+      },
+      {
+        "title": "西藏",
+        "url": "https://www.diantaiwang.com/xizang/"
+      },
+      {
+        "title": "综合",
+        "url": "https://www.diantaiwang.com/zonghe/"
+      },
+      {
+        "title": "新闻",
+        "url": "https://www.diantaiwang.com/xinwen/"
+      },
+      {
+        "title": "经济",
+        "url": "https://www.diantaiwang.com/jingji/"
+      },
+      {
+        "title": "音乐",
+        "url": "https://www.diantaiwang.com/yinyue/"
+      },
+      {
+        "title": "交通",
+        "url": "https://www.diantaiwang.com/jiaotong/"
+      },
+      {
+        "title": "都市",
+        "url": "https://www.diantaiwang.com/dushi/"
+      },
+      {
+        "title": "生活",
+        "url": "https://www.diantaiwang.com/shenghuo/"
+      },
+      {
+        "title": "文艺",
+        "url": "https://www.diantaiwang.com/wenyi/"
+      },
+      {
+        "title": "戏曲",
+        "url": "https://www.diantaiwang.com/xiqu/"
+      },
+      {
+        "title": "健康",
+        "url": "https://www.diantaiwang.com/jiankang/"
+      },
+      {
+        "title": "娱乐",
+        "url": "https://www.diantaiwang.com/yule/"
+      },
+      {
+        "title": "教育",
+        "url": "https://www.diantaiwang.com/jiaoyu/"
+      },
+      {
+        "title": "资讯",
+        "url": "https://www.diantaiwang.com/zixun/"
+      },
+      {
+        "title": "体育",
+        "url": "https://www.diantaiwang.com/tiyu/"
+      },
+      {
+        "title": "旅游",
+        "url": "https://www.diantaiwang.com/luyou/"
+      },
+      {
+        "title": "农村",
+        "url": "https://www.diantaiwang.com/nongcun/"
+      },
+      {
+        "title": "故事",
+        "url": "https://www.diantaiwang.com/gushi/"
+      },
+      {
+        "title": "评书",
+        "url": "https://www.diantaiwang.com/pingshu/"
+      },
+      {
+        "title": "外语",
+        "url": "https://www.diantaiwang.com/waiyu/"
+      }
+    ],
+    "url": "https://www.diantaiwang.com/beijing/",
+    "charset": "gbk",
+    "list": "div.content li",
+    "fields": {
+      "name": "a@text",
+      "bookUrl": "a@href",
+      "status": "= '直播'"
+    }
+  },
+  "content": {
+    "url": "= replace(book.bookUrl, '/fm/', '/radio/')",
+    "charset": "gbk",
+    "audio": "= default(match(str(body), 'vvid = \"([^\"]+)\"', 1), match(str(body), '(https?://[^\" ]+[.]m3u8[^\" ]*)', 1))",
+    "mediaHeaders": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+      "Referer": "https://www.diantaiwang.com/"
+    },
+    "headers": {
+      "Referer": "{{chapter.url}}"
+    }
+  },
+  "charset": "gbk"
+}

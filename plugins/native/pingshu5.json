@@ -1,0 +1,37 @@
+{
+  "sourceFormat": "native",
+  "version": 1,
+  "name": "单田芳评书网",
+  "url": "http://www.pingshu5.net",
+  "group": "评书",
+  "type": "audio",
+  "comment": "单田芳评书网（pingshu5.net）· 原生版。纯静态 HTML 站：分类页列出书，书页列出章节，播放页 <audio><source src=…m4a> 直链。⚠ 站点较慢且限流（连续请求会拒绝），规则按念音/有听同款 HTML 选择器转写。",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+  },
+  "explore": {
+    "menus": [
+      { "title": "单田芳", "url": "{{source.url}}/pbook/" },
+      { "title": "袁阔成", "url": "{{source.url}}/ykc/" },
+      { "title": "刘兰芳", "url": "{{source.url}}/llf/" },
+      { "title": "连丽如", "url": "{{source.url}}/llr/" }
+    ],
+    "list": ".pop-books2 > ul > li",
+    "fields": {
+      "name": ".caption h5@text",
+      "bookUrl": ".caption > a@href",
+      "coverUrl": "img@src",
+      "intro": ".caption span@text"
+    }
+  },
+  "toc": {
+    "list": ".book-list > ul > li > a",
+    "fields": {
+      "title": "text",
+      "url": "href"
+    }
+  },
+  "content": {
+    "audio": "audio > source@src"
+  }
+}

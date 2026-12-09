@@ -1,0 +1,118 @@
+{
+  "sourceFormat": "native",
+  "version": 1,
+  "name": "有听网",
+  "url": "https://m.ting15.com",
+  "loginUrl": "https://m.ting15.com/index.php?s=/user-center-login.html",
+  "group": "有声书",
+  "type": "audio",
+  "comment": "有听网（m.ting15.com）原生版 · 听书。列表/发现：搜索用 .clist a，发现页额外加 :has(img[src^=\"http\"]) 过滤掉没有可用封面图的条目（这类书仍可通过搜索找到）；标题 h3，作者位放「播音/主播」（列表取第 3 行、详情取第 1 行），分类位放「类别」，时间取「时间：」；站点的小说原作者不再展示，以保证列表与详情口径一致。详情：.binfo h1 + 播音/作者/状态/时间四行，简介 .intro p。目录：.plist a.f，标题用声明式正则把纯数字转成「第N集」。音频：分集地址 /分类/<bookId>/0-<page>.html 用 lib 解析出 bookId/page，正文阶段 POST /?s=api-getneoplay（body: bookId=&page=）取 JSON 的 url；接口带 UTF-8 BOM，应用会正常解析。音频 CDN（oss-links.guoguo.org.cn）校验 Referer，已在书源 header 与 content.mediaHeaders 都带上 https://m.ting15.com/，实测无 Referer 返回 400、带上返回 200 audio/mpeg 可播。收费章节 status=-1、url 为空，会提示「本集为收费章节」。封面：移动站图床 img-book-oss.guoguo.org.cn 校验 Referer（无 Referer 404、带本站 Referer 200），但桌面站图床 img-vbook-oss.guoguo.org.cn 路径相同且完全不校验 Referer（实测无 Referer 200）。规则把封面地址里的 img-book-oss 替换成 img-vbook-oss，因此无需依赖应用发送任何请求头即可显示封面。",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36",
+    "Referer": "https://m.ting15.com/"
+  },
+  "lib": "// 有听网 · 原生\n// 章节地址形如 /tuilixuanyi/1731/0-58.html → bookId=1731 page=58\nfn tyBid(u) {\n  return str(match(str(u), '/[a-z]+/([0-9]+)/', 1))\n}\nfn tyPage(u) {\n  return str(match(str(u), '/0-([0-9]+)', 1))\n}\n// 详情页最后一条分集编号（站点只给数字，转成第N集）\n// 封面：把移动站防盗链图床换成开放域名的桌面站图床\nfn tyCover(u) {\n  return replaceText(str(u), 'img-book-oss', 'img-vbook-oss')\n}\nfn tyLast(h) {\n  let all = matchAll(str(h), 'class=\"f\"[^>]*>([0-9]+)</a>', 1)\n  if (len(all) == 0) { return '' }\n  return '第' + str(all[len(all) - 1]) + '集'\n}\n",
+  "search": {
+    "url": "/?s=ting-search-wd-{{urlencode(key)}}",
+    "list": ".clist a",
+    "fields": {
+      "name": "h3@text",
+      "author": "dd p:eq(2)@text##^播音[：:][ ]*##",
+      "kind": "dd p:eq(0)@text##^类别[：:][ ]*##",
+      "updateTime": "dd p:eq(3)@text##^时间[：:][ ]*##",
+      "bookUrl": "href",
+      "coverUrl": "= tyCover(sel('dt img@src'))"
+    }
+  },
+  "explore": {
+    "menus": [
+      {
+        "title": "武侠玄幻",
+        "url": "/wuxiaxuanhuan/index{{page}}.html"
+      },
+      {
+        "title": "恐怖灵异",
+        "url": "/kongbulingyi/index{{page}}.html"
+      },
+      {
+        "title": "推理悬疑",
+        "url": "/tuilixuanyi/index{{page}}.html"
+      },
+      {
+        "title": "都市言情",
+        "url": "/dushiyanqing/index{{page}}.html"
+      },
+      {
+        "title": "家庭伦理",
+        "url": "/jiatinglunli/index{{page}}.html"
+      },
+      {
+        "title": "官场职场",
+        "url": "/wenxuemingzhu/index{{page}}.html"
+      },
+      {
+        "title": "经典评书",
+        "url": "/jingdianpingshu/index{{page}}.html"
+      },
+      {
+        "title": "曲艺戏曲",
+        "url": "/quyixiqu/index{{page}}.html"
+      },
+      {
+        "title": "相声小品",
+        "url": "/xiangshengxiaopin/index{{page}}.html"
+      },
+      {
+        "title": "助眠音频",
+        "url": "/yinyue/index{{page}}.html"
+      }
+    ],
+    "list": ".clist a:has(img[src^=\"http\"])",
+    "fields": {
+      "name": "h3@text",
+      "author": "dd p:eq(2)@text##^播音[：:][ ]*##",
+      "kind": "dd p:eq(0)@text##^类别[：:][ ]*##",
+      "updateTime": "dd p:eq(3)@text##^时间[：:][ ]*##",
+      "bookUrl": "href",
+      "coverUrl": "= tyCover(sel('dt img@src'))"
+    }
+  },
+  "detail": {
+    "fields": {
+      "name": ".binfo h1@text",
+      "author": ".binfo p:eq(0)@text##^播音[：:][ ]*##",
+      "status": ".binfo p:eq(2)@text##^状态[：:][ ]*##",
+      "updateTime": ".binfo p:eq(3)@text##^时间[：:][ ]*##",
+      "intro": ".intro p@text",
+      "lastChapter": "= tyLast(body)",
+      "coverUrl": "= tyCover(sel('img@src'))"
+    }
+  },
+  "toc": {
+    "list": ".plist a.f",
+    "fields": {
+      "title": "text##^([0-9]+)$##第$1集",
+      "url": "href"
+    }
+  },
+  "content": {
+    "url": "https://m.ting15.com/?s=api-getneoplay",
+    "body": "= 'bookId=' + tyBid(chapter.url) + '&page=' + tyPage(chapter.url)",
+    "headers": {
+      "Referer": "= chapter.url",
+      "Content-Type": "application/x-www-form-urlencoded",
+      "X-Requested-With": "XMLHttpRequest"
+    },
+    "mediaHeaders": {
+      "User-Agent": "Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36",
+      "Referer": "https://m.ting15.com/",
+      "Content-Type": "application/x-www-form-urlencoded",
+      "X-Requested-With": "XMLHttpRequest"
+    },
+    "audio": "$.url",
+    "fail": "= (data.status == 1 && str(default(data.url, '')) != '') ? '' : '有听网：本集为收费章节或接口未返回音频地址'"
+  },
+  "enabled": true,
+  "enabledExplore": true,
+  "variable": ""
+}

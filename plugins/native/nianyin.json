@@ -1,0 +1,117 @@
+{
+  "sourceFormat": "native",
+  "version": 1,
+  "name": "念音听书",
+  "url": "https://www.nianyin.com/",
+  "group": "听书·网页",
+  "type": "audio",
+  "enabled": true,
+  "enabledExplore": true,
+  "comment": "原生（2026-10-16 转写并逐阶段实测）。念音听书网（nianyin.com），有声书。播放链路：目录链接形如 /分类/<书号>/0-<页码>.html → 解析出 bookId 与 page → POST /?s=api-getneoplay（body: bookId=&isPay=0&page=）→ 响应带 BOM 的 JSON，取 url 字段。⚠️ 两个必须处理的站点坑（都已实测）：① 接口返回的是老地址 cloud.guoguo.org.cn/nyts.php?uid=<路径>（实测 400），必须换成 https://oss-links.guoguo.org.cn/uploads/<路径>（实测 200 audio/x-m4a）；② 封面域 img-book-oss.guoguo.org.cn 校验 Referer（不带 404），tyCover 换成 img-vbook-oss 绕过（实测 200 image/jpeg）；links.guoguo.org.cn 那批无免 Referer 地址（403），发现页用 tyName 过滤掉这类没封面的书（详情/搜索不受影响）。接口响应带 BOM，故音频字段用正则取 url 再 JSON 反转义，不用 JSONPath。目录字段用关键字写法 text/href（不能用裸 @text/@href，那会让章节名为空）。分类菜单带 ?p={{page}}（实测站点分类页第 N 页就是 /分类/?p=N，1/2/3 页均验证过），发现页才能下滑加载更多。列表里 status 位取的是「播音」（站点列表第 3 行），详情页 status 才是「状态」（全集完结）。",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+    "Referer": "https://www.nianyin.com/"
+  },
+  "explore": {
+    "menus": [
+      {
+        "title": "分类"
+      },
+      {
+        "title": "武侠玄幻",
+        "url": "{{source.url}}/wuxiaxuanhuan/?p={{page}}"
+      },
+      {
+        "title": "恐怖灵异",
+        "url": "{{source.url}}/kongbulingyi/?p={{page}}"
+      },
+      {
+        "title": "推理悬疑",
+        "url": "{{source.url}}/tuilixuanyi/?p={{page}}"
+      },
+      {
+        "title": "都市言情",
+        "url": "{{source.url}}/dushiyanqing/?p={{page}}"
+      },
+      {
+        "title": "家庭伦理",
+        "url": "{{source.url}}/jiatinglunli/?p={{page}}"
+      },
+      {
+        "title": "官场职场",
+        "url": "{{source.url}}/wenxuemingzhu/?p={{page}}"
+      },
+      {
+        "title": "经典评书",
+        "url": "{{source.url}}/jingdianpingshu/?p={{page}}"
+      },
+      {
+        "title": "曲艺戏曲",
+        "url": "{{source.url}}/quyixiqu/?p={{page}}"
+      },
+      {
+        "title": "相声小品",
+        "url": "{{source.url}}/xiangshengxiaopin/?p={{page}}"
+      },
+      {
+        "title": "助眠音频",
+        "url": "{{source.url}}/yinyue/?p={{page}}"
+      }
+    ],
+    "list": ".category-list > ul > li",
+    "fields": {
+      "name": "= tyName(sel('.info > h4 > a@text'), sel('.img > a > img@src'))",
+      "bookUrl": ".info > h4 > a@href",
+      "coverUrl": "= tyCover(sel('.img > a > img@src'))",
+      "kind": ".info p:eq(0)@text##^[^：:]*[：:]",
+      "author": ".info p:eq(1)@text##^[^：:]*[：:]",
+      "status": ".info p:eq(2)@text",
+      "updateTime": ".info p:eq(3)@text##^[^：:]*[：:]"
+    }
+  },
+  "search": {
+    "url": "{{source.url}}/?s=ting-search-wd-{{urlencode(key)}}-p-{{page}}.html",
+    "list": ".category-list > ul > li",
+    "fields": {
+      "name": ".info > h4 > a@text",
+      "bookUrl": ".info > h4 > a@href",
+      "coverUrl": "= tyCover(sel('.img > a > img@src'))",
+      "kind": ".info p:eq(0)@text##^[^：:]*[：:]",
+      "author": ".info p:eq(1)@text##^[^：:]*[：:]",
+      "status": ".info p:eq(2)@text",
+      "updateTime": ".info p:eq(3)@text##^[^：:]*[：:]"
+    }
+  },
+  "detail": {
+    "fields": {
+      "intro": ".intro > p@text",
+      "coverUrl": "= tyCover(sel('.bimg img@src'))",
+      "author": ".binfo p:eq(1)@text##^[^：:]*[：:]",
+      "kind": ".binfo p:eq(0)@text##^[^：:]*[：:]",
+      "status": ".binfo p:eq(3)@text##^[^：:]*[：:]"
+    }
+  },
+  "toc": {
+    "list": ".plist > ul li a",
+    "fields": {
+      "title": "text",
+      "url": "href"
+    }
+  },
+  "content": {
+    "url": "{{source.url}}/?s=api-getneoplay",
+    "method": "POST",
+    "body": "= tyBody(chapter.url)",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "X-Requested-With": "XMLHttpRequest",
+      "Referer": "{{source.url}}"
+    },
+    "mediaHeaders": {
+      "Referer": "{{source.url}}"
+    },
+    "audio": "= tyAudio(body)"
+  },
+  "lib": "// 章节地址 /分类/<书号>/0-<页码>.html → 播放接口的表单体\nfn tyBody(u) {\n  let bid = match(str(u), '/([0-9]+)/[0-9]+-[0-9]+\\\\.html', 1)\n  let pg = match(str(u), '/[0-9]+/[0-9]+-([0-9]+)\\\\.html', 1)\n  if (bid == '' || pg == '') { return '' }\n  return 'bookId=' + bid + '&isPay=0&page=' + pg\n}\n\n// 播放响应（带 BOM 的 JSON）：正则取 url 字段 → JSON 反转义 → 老地址换 oss-links\nfn tyAudio(raw) {\n  let s = match(str(raw), '\"url\"\\\\s*:\\\\s*\"((?:[^\"\\\\\\\\]|\\\\\\\\.)*)\"', 1)\n  if (s == '') { return '' }\n  s = json('{\"u\":\"' + s + '\"}').u\n  if (contains(s, 'cloud.guoguo.org.cn/nyts.php?uid=')) {\n    s = replaceText(s, 'https://cloud.guoguo.org.cn/nyts.php?uid=', 'https://oss-links.guoguo.org.cn/uploads/')\n  }\n  // guoguo uploads 直链的问号是文件名的一部分（uid 转路径带进来），URL 非法必须编码（AVPlayer 400）\n  if (contains(s, 'oss-links.guoguo.org.cn/uploads/')) {\n    s = replaceText(s, '?', '%3F')\n  }\n  return s\n}\n\n\n// 封面：img-book-oss 校验 Referer（不带 404），换 img-vbook-oss 绕过\nfn tyCover(u) {\n  let s = trim(str(u))\n  if (s == '') { return '' }\n  return replaceText(s, 'img-book-oss', 'img-vbook-oss')\n}\n\n// 发现页过滤：站点有两种封面主机，img-book-oss 能靠换图床绕过，\n// 但 links.guoguo.org.cn 的图不带 Referer 一律 403（四个镜像都试过，无免 Referer 地址），\n// 而应用取封面时不带源全局 Referer → 这类书必然无封面。\n// 返回空串会让引擎丢弃该条目（引擎要求 name 与 bookUrl 必填）。\nfn tyName(n, cover) {\n  let s = trim(str(n))\n  if (s == '') { return '' }\n  let c = trim(str(cover))\n  if (c == '' || contains(c, 'links.guoguo.org.cn')) { return '' }\n  return s\n}\n",
+  "variable": ""
+}

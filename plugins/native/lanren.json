@@ -1,0 +1,66 @@
+{
+  "sourceFormat": "native-audio",
+  "version": 1,
+  "name": "懒人听书",
+  "url": "https://m.lrts.me",
+  "loginUrl": "https://m.lrts.me/user",
+  "type": "audio",
+  "comment": "懒人听书 - 原生音频源（无 WebView 沙箱）",
+  "headers": {
+    "Referer": "https://m.lrts.me/",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  },
+  "search": {
+    "url": "https://m.lrts.me/ajax/search?keyWord={{urlencode(key)}}&pageSize=40&pageNum={{page}}&searchOption=1",
+    "list": "$.data.data.bookResult.list[*]",
+    "fields": {
+      "name": "$.name",
+      "bookUrl": "= 'https://m.lrts.me?' + str($.id)",
+      "coverUrl": "= default(str($.cover), '')",
+      "author": "$.author",
+      "intro": "= default(str($.recReason), '')",
+      "status": "= int($.state, 0) == 2 ? '完本' : '连载'",
+      "subtitle": "= int($.sections, 0) > 0 ? str(int($.sections, 0)) + '集' : ''"
+    }
+  },
+  "explore": {
+    "menus": [
+      { "title": "玄幻奇幻", "url": "https://m.lrts.me/ajax/getResourceList?dsize=20&entityId=11&entityType=1&pageNum=1&showFilters=1" },
+      { "title": "都市传说", "url": "https://m.lrts.me/ajax/getResourceList?dsize=20&entityId=8&entityType=1&pageNum=1&showFilters=1" },
+      { "title": "穿越架空", "url": "https://m.lrts.me/ajax/getResourceList?dsize=20&entityId=3109&entityType=1&pageNum=1&showFilters=1" },
+      { "title": "武侠仙侠", "url": "https://m.lrts.me/ajax/getResourceList?dsize=20&entityId=14&entityType=1&pageNum=1&showFilters=1" },
+      { "title": "历史幻想", "url": "https://m.lrts.me/ajax/getResourceList?dsize=20&entityId=12&entityType=1&pageNum=1&showFilters=1" }
+    ],
+    "list": "$.books[*]",
+    "fields": {
+      "name": "$.name",
+      "bookUrl": "= 'https://m.lrts.me?' + str($.id)",
+      "coverUrl": "= default(str($.cover), '')",
+      "author": "$.author",
+      "intro": "= default(str($.recReason), '')",
+      "status": "= int($.state, 0) == 2 ? '完本' : '连载'"
+    }
+  },
+  "detail": {
+    "fields": {
+      "title": "default(str($.name), '')"
+    },
+    "keep": {
+      "bookId": "substring(book.bookUrl, indexOf(book.bookUrl, '?') + 1)"
+    }
+  },
+  "toc": {
+    "url": "= 'https://m.lrts.me/ajax/getBookMenu?bookId=' + substring(book.bookUrl, indexOf(book.bookUrl, '?') + 1) + '&pageNum=1&pageSize=50&sortType=0'",
+    "nextUrl": "= 'https://m.lrts.me/ajax/getBookMenu?bookId=' + substring(book.bookUrl, indexOf(book.bookUrl, '?') + 1) + '&pageNum=' + str(page + 1) + '&pageSize=50&sortType=0'",
+    "list": "= default(data.list, data.data.list)",
+    "fields": {
+      "title": "= int($.section, 0) > 0 ? (str(int($.section, 0)) + ' ' + str($.name)) : str($.name)",
+      "url": "= 'toc://sec/' + str($.section) + '/' + str($.id)",
+      "isFree": "= int($.payType, 0) == 0"
+    }
+  },
+  "content": {
+    "url": "= 'https://m.lrts.me/ajax/getPlayPath?entityId=' + str(book.bookId) + '&entityType=3&opType=1&sections=[' + int(match(chapter.url, 'sec/([0-9]+)', 1), 0) + ']&type=0'",
+    "audio": "= default(data.list[0].path, data.data.list[0].path)"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "sourceFormat": "native",
+  "version": 1,
+  "name": "囧贼听书网",
+  "url": "https://jiongzei.com",
+  "group": "听书",
+  "type": "audio",
+  "enabled": true,
+  "enabledExplore": true,
+  "comment": "囧贼听书网（jiongzei.com）· 原生版。pageBar 模板静态站，播放页 var now 音频直链（xmcdn m4a）。已全链路验证：分类8组/书列表/目录/直链提取。",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+  },
+  "lib": "fn jzChapters(raw) { let s = str(raw); let idx = indexOf(s, \"ul-36\"); if (idx > 0) { s = substring(s, idx); } let hrefs = matchAll(s, \"href=\\\"([^\\\"]+)\\\"\", 1); let titles = matchAll(s, \"<a[^>]*href=\\\"[^\\\"]+\\\"[^>]*>([^<]{1,60})</a>\", 1); let n = len(hrefs) < len(titles) ? len(hrefs) : len(titles); return map(range(n), i => ({title: get(titles, i), url: get(hrefs, i)})); }",
+  "explore": {
+    "menus": [
+      {
+        "title": "言情",
+        "url": "https://jiongzei.com/jiongzei/61.html"
+      },
+      {
+        "title": "武侠",
+        "url": "https://jiongzei.com/jiongzei/62.html"
+      },
+      {
+        "title": "悬疑",
+        "url": "https://jiongzei.com/jiongzei/63.html"
+      },
+      {
+        "title": "历史",
+        "url": "https://jiongzei.com/jiongzei/64.html"
+      },
+      {
+        "title": "军事",
+        "url": "https://jiongzei.com/jiongzei/65.html"
+      },
+      {
+        "title": "评书",
+        "url": "https://jiongzei.com/jiongzei/66.html"
+      },
+      {
+        "title": "相声小品",
+        "url": "https://jiongzei.com/jiongzei/67.html"
+      },
+      {
+        "title": "百家讲坛",
+        "url": "https://jiongzei.com/jiongzei/68.html"
+      }
+    ],
+    "list": ".row3.row-b > li",
+    "fields": {
+      "name": "h2 a@text",
+      "bookUrl": "h2 a@href",
+      "coverUrl": ".img-80 img@src",
+      "author": "h2 span@text",
+      "intro": "p.f-gray@text"
+    }
+  },
+  "toc": {
+    "list": "= jzChapters(str(body))",
+    "fields": {
+      "title": "$.title",
+      "url": "$.url"
+    }
+  },
+  "content": {
+    "audio": "= match(str(body), \"var\\\\s+now\\\\s*=\\\\s*[\\\"\\']([^\\\"\\']+)[\\\"\\']\", 1)",
+    "mediaHeaders": {
+      "Referer": "https://jiongzei.com/"
+    }
+  }
+}

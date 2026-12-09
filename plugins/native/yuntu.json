@@ -1,0 +1,130 @@
+{
+  "sourceFormat": "native",
+  "version": 1,
+  "name": "云图有声",
+  "url": "http://yuntuwechat.yuntuys.com/home",
+  "group": "有声书",
+  "type": "audio",
+  "comment": "云图有声（正版有声书平台）· 原生版。经典文学、历史、少儿等。纯 REST API 无签名；章节 audioUrl 字段直接是音频地址。",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  },
+  "search": {
+    "url": "= 'http://open-service.yuntuys.com/api/w_ys/book/search/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/' + urlencode(str(key)) + '?pageSize=20&pageNum=' + str(page)",
+    "list": "$.data.list[*]",
+    "fields": {
+      "name": "$.bookName",
+      "bookUrl": "$.bookId",
+      "coverUrl": "= default(str($.cover), '')",
+      "author": "$.authorName",
+      "subtitle": "$.anchorName",
+      "status": "= default(int($.chapters, 0), 0) > 0 ? ('共 ' + str(int($.chapters, 0)) + ' 章') : ''",
+      "intro": "= default(str($.summary), '')"
+    }
+  },
+  "explore": {
+    "menus": [
+      {
+        "title": "四史专栏",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/585?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "远读重洋",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/571?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "听见真知",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/124?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "豆瓣高分",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/125?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "广播剧",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/126?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "世界名著",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/131?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "中国文学",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/132?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "国学经典",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/134?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "外国文学",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/133?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "诗词散文",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/135?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "人物传记",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/136?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "国风古韵",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/137?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "青春校园",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/138?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "科学幻想",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/139?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "悬疑推理",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/142?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "现代都市",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/143?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "儿童文学",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/152?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "童话名著",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/153?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "军事纪实",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/173?pageNum={{page}}&pageSize=20"
+      },
+      {
+        "title": "心灵励志",
+        "url": "http://open-service.yuntuys.com/api/w_ys/book/getBookListByType/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/187?pageNum={{page}}&pageSize=20"
+      }
+    ],
+    "list": "$.data.list[*]",
+    "fields": {
+      "name": "$.bookName",
+      "bookUrl": "$.bookId",
+      "coverUrl": "= default(str($.cover), '')",
+      "author": "$.authorName",
+      "subtitle": "$.anchorName",
+      "status": "= default(int($.chapters, 0), 0) > 0 ? ('共 ' + str(int($.chapters, 0)) + ' 章') : ''"
+    }
+  },
+  "toc": {
+    "url": "= 'http://open-service.yuntuys.com/api/w_ys/book/getChapters/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/' + book.bookUrl + '/true/asc?pageSize=200&pageNum=' + str(page)",
+    "nextUrl": "= 'http://open-service.yuntuys.com/api/w_ys/book/getChapters/wechat%3A07955551-706c-4259-9aa0-db4627dfca57/' + book.bookUrl + '/true/asc?pageSize=200&pageNum=' + str(page + 1)",
+    "list": "$.data.pageQuery.list[*]",
+    "fields": {
+      "title": "$.name",
+      "url": "$.audioUrl"
+    }
+  },
+  "content": {
+    "audio": "= chapter.url"
+  }
+}

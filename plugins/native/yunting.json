@@ -1,0 +1,601 @@
+{
+  "sourceFormat": "native",
+  "version": 1,
+  "name": "网上云听",
+  "url": "https://ytmsout.radio.cn",
+  "group": "广播",
+  "type": "audio",
+  "comment": "【2026-10-16 重构】把原源里重复 3 次的 34 省三元链、46 处签名与 92 处时间戳表达式，收拢为 lib 中的 6 个纯函数（tyQ/tyStamp/tySign/tyPcCode/tyPcName/tyAuthorOf）。取值范围、判断顺序、接口地址、请求头与字段映射与原版逐字对齐，功能不变；文件从 56640 字符降到约 27KB，改省份代码只需改一处。\n\n央广网「云听」广播书源（原生格式）：全国电台直播 + 中央台节目回听 + 精选专辑点播。\n接口 https://ytmsout.radio.cn/web/** 需要 equipmentId/platformCode/timestamp/sign，\nsign = MD5(查询参数按名称升序拼接 + \"&timestamp=…\" + \"&key=…\") 转大写，时间戳约 5 分钟有效，每次请求现场计算。\n限制：站点原搜索接口 tacc.radio.cn 已停止解析，搜索按「搜索词命中省份 -> 该省电台」近似匹配。",
+  "rate": "20/1000",
+  "search": {
+    "url": "= 'https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&kw=' + urlencode(str(key)) + '&pn=' + str(page) + '&provinceCode=' + tyPcCode(key)",
+    "headers": {
+      "equipmentId": "0000",
+      "platformCode": "WEB",
+      "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+      "Referer": "https://www.radio.cn/",
+      "timestamp": "= tyStamp(str(key) + '/' + str(page))",
+      "sign": "= tySign('categoryId=0&kw=' + str(key) + '&pn=' + str(page) + '&provinceCode=' + tyPcCode(key), tyStamp(str(key) + '/' + str(page)))"
+    },
+    "list": "= data.data",
+    "fields": {
+      "name": "= default($.title, $.albumName)",
+      "author": "= tyPcName(baseUrl)",
+      "coverUrl": "= default($.image, default($.imgUrl, 'https://img.ytmedia.radio.cn/cover/中国乐听/' + urlencode(str(default($.title, 'radio'))) + '.jpg'))",
+      "kind": "= default($.subtitle, default($.group, '广播电台'))",
+      "intro": "= default($.subtitle, default($.synopsis, $.desSimple))",
+      "status": "= default($.subtitle, '直播中')",
+      "bookUrl": "= 'https://www.radio.cn/?st=' + urlencode(str($.contentId ?? '')) + '&al=' + urlencode(str($.albumID ?? '')) + '&pc=' + urlencode(tyQ(baseUrl, 'provinceCode'))"
+    }
+  },
+  "explore": {
+    "menus": [
+      {
+        "title": "中央台",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=0', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "中央台·热门",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=7&provinceCode=0",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=7&provinceCode=0', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "中央台·新闻",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=9&provinceCode=0",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=9&provinceCode=0', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "中央台·财经",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=11&provinceCode=0",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=11&provinceCode=0', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "中央台·生活",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=13&provinceCode=0",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=13&provinceCode=0', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "中央台·交通",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=15&provinceCode=0",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=15&provinceCode=0', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "中央台·综艺",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=17&provinceCode=0",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=17&provinceCode=0', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "中央台·音乐",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=5&provinceCode=0",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=5&provinceCode=0', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "中央台·故事",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=19&provinceCode=0",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=19&provinceCode=0', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "中央台·民族",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=21&provinceCode=0",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=21&provinceCode=0', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "安徽",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=340000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=340000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "北京",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=110000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=110000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "重庆",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=500000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=500000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "福建",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=350000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=350000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "甘肃",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=620000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=620000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "广东",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=440000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=440000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "广西",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=450000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=450000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "贵州",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=520000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=520000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "海南",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=460000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=460000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "河北",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=130000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=130000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "河南",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=410000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=410000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "湖北",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=420000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=420000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "湖南",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=430000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=430000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "黑龙江",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=230000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=230000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "吉林",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=220000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=220000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "江苏",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=320000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=320000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "江西",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=360000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=360000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "辽宁",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=210000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=210000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "内蒙古",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=150000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=150000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "宁夏",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=640000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=640000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "青海",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=630000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=630000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "山东",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=370000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=370000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "山西",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=140000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=140000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "陕西",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=610000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=610000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "上海",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=310000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=310000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "四川",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=510000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=510000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "西藏",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=540000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=540000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "新疆",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=650000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=650000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "新疆兵团",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=660000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=660000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "云南",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=530000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=530000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "浙江",
+        "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=330000",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('categoryId=0&provinceCode=330000', tyStamp(str(page)))"
+        }
+      },
+      {
+        "title": "精选专辑",
+        "url": "https://ytmsout.radio.cn/web/interactive/getInterface?id=A4908X8KSVXCPE23",
+        "headers": {
+          "equipmentId": "0000",
+          "platformCode": "WEB",
+          "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+          "Referer": "https://www.radio.cn/",
+          "timestamp": "= tyStamp(str(page))",
+          "sign": "= tySign('id=A4908X8KSVXCPE23', tyStamp(str(page)))"
+        }
+      }
+    ],
+    "list": "= data.data ?? flatMap(data.Object.recommendList, g => g.albumList)",
+    "fields": {
+      "name": "= default($.title, $.albumName)",
+      "author": "= tyPcName(baseUrl)",
+      "coverUrl": "= default($.image, default($.imgUrl, 'https://img.ytmedia.radio.cn/cover/中国乐听/' + urlencode(str(default($.title, 'radio'))) + '.jpg'))",
+      "kind": "= default($.subtitle, default($.group, '广播电台'))",
+      "intro": "= default($.subtitle, default($.synopsis, $.desSimple))",
+      "status": "= default($.subtitle, '直播中')",
+      "bookUrl": "= 'https://www.radio.cn/?st=' + urlencode(str($.contentId ?? '')) + '&al=' + urlencode(str($.albumID ?? '')) + '&pc=' + urlencode(tyQ(baseUrl, 'provinceCode'))"
+    }
+  },
+  "detail": {
+    "url": "= (tyQ(book.bookUrl, 'al') != '' && tyQ(book.bookUrl, 'st') == '') ? 'https://ytmsout.radio.cn/web/appAlbum/detail/' + urlencode(tyQ(book.bookUrl, 'al')) + '?id=' + urlencode(tyQ(book.bookUrl, 'al')) : 'https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=' + (tyQ(book.bookUrl, 'pc') == '' ? '0' : tyQ(book.bookUrl, 'pc'))",
+    "headers": {
+      "equipmentId": "0000",
+      "platformCode": "WEB",
+      "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+      "Referer": "https://www.radio.cn/",
+      "timestamp": "= tyStamp(book.bookUrl)",
+      "sign": "= tySign(tyQ(book.bookUrl, 'al') != '' && tyQ(book.bookUrl, 'st') == '' ? 'id=' + tyQ(book.bookUrl, 'al') : 'categoryId=0&provinceCode=' + (tyQ(book.bookUrl, 'pc') == '' ? '0' : tyQ(book.bookUrl, 'pc')), tyStamp(book.bookUrl))"
+    },
+    "fields": {
+      "name": "= (tyQ(book.bookUrl, 'al') != '' && tyQ(book.bookUrl, 'st') == '') ? default(data.data.name, '') : default(default(first(find(data.data, x => str(x.contentId) == str(tyQ(book.bookUrl, 'st')))), default(first(data.data), {})).title, '')",
+      "author": "= tyAuthorOf(book.bookUrl)",
+      "coverUrl": "= (tyQ(book.bookUrl, 'al') != '' && tyQ(book.bookUrl, 'st') == '') ? default(data.data.image, '') : default(default(first(find(data.data, x => str(x.contentId) == str(tyQ(book.bookUrl, 'st')))), default(first(data.data), {})).image, '')",
+      "intro": "= (tyQ(book.bookUrl, 'al') != '' && tyQ(book.bookUrl, 'st') == '') ? default(data.data.desSimple, default(data.data.des, '')) : default(default(first(find(data.data, x => str(x.contentId) == str(tyQ(book.bookUrl, 'st')))), default(first(data.data), {})).subtitle, '')",
+      "kind": "= (tyQ(book.bookUrl, 'al') != '' && tyQ(book.bookUrl, 'st') == '') ? '有声专辑' : '广播电台'",
+      "status": "= (tyQ(book.bookUrl, 'al') != '' && tyQ(book.bookUrl, 'st') == '') ? '连载中' : '直播中'",
+      "tocUrl": "= book.bookUrl"
+    }
+  },
+  "toc": {
+    "url": "= (tyQ(book.bookUrl, 'al') != '' && tyQ(book.bookUrl, 'st') == '') ? 'https://ytmsout.radio.cn/web/appSingle/pageByAlbum?pageNo=0&pageSize=100&albumId=' + urlencode(tyQ(book.bookUrl, 'al')) : 'https://ytmsout.radio.cn/web/appProgram/listByDate?date=' + urlencode(formatDate(now(), \"yyyy-MM-dd\")) + '&broadcastId=' + urlencode(tyQ(book.bookUrl, 'st'))",
+    "headers": {
+      "equipmentId": "0000",
+      "platformCode": "WEB",
+      "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+      "Referer": "https://www.radio.cn/",
+      "timestamp": "= tyStamp(book.bookUrl + '/' + str(page))",
+      "sign": "= tySign(tyQ(book.bookUrl, 'al') != '' && tyQ(book.bookUrl, 'st') == '' ? 'albumId=' + tyQ(book.bookUrl, 'al') + '&pageNo=0&pageSize=100' : 'broadcastId=' + tyQ(book.bookUrl, 'st') + '&date=' + formatDate(now(), 'yyyy-MM-dd'), tyStamp(book.bookUrl + '/' + page))"
+    },
+    "list": "= (tyQ(book.bookUrl, 'al') != '' && tyQ(book.bookUrl, 'st') == '') ? data.data.data : concat([{id: '', name: '直播中', programName: '直播中', playUrlHigh: '', playUrlLow: ''}], filter(data.data, p => len(compact([p.playUrlHigh, p.playUrlLow])) > 0))",
+    "fields": {
+      "title": "= (tyQ(book.bookUrl, 'al') != '' && tyQ(book.bookUrl, 'st') == '') ? default(item.name, '') : default(item.programName, default(item.name, ''))",
+      "url": "= (tyQ(book.bookUrl, 'al') != '' && tyQ(book.bookUrl, 'st') == '') ? 'https://www.radio.cn/?st=' + urlencode(str('')) + '&al=' + urlencode(str(tyQ(book.bookUrl, 'al'))) + '&pc=' + urlencode(str('')) + '&ep=' + urlencode(str(item.id)) : (default(str(item.id), '') == '' ? 'https://www.radio.cn/?st=' + urlencode(str(tyQ(book.bookUrl, 'st'))) + '&al=' + urlencode(str('')) + '&pc=' + urlencode(str((tyQ(book.bookUrl, 'pc') == '' ? '0' : tyQ(book.bookUrl, 'pc')))) + '&live=1' : 'https://www.radio.cn/?st=' + urlencode(str(tyQ(book.bookUrl, 'st'))) + '&al=' + urlencode(str('')) + '&pc=' + urlencode(str((tyQ(book.bookUrl, 'pc') == '' ? '0' : tyQ(book.bookUrl, 'pc')))) + '&pg=' + urlencode(str(item.id)) + '&d=' + urlencode(formatDate(now(), \"yyyy-MM-dd\")))"
+    }
+  },
+  "content": {
+    "url": "= tyQ(chapter.url, 'ep') != '' ? 'https://ytmsout.radio.cn/web/appSingle/pageByAlbum?pageNo=0&pageSize=100&albumId=' + urlencode(tyQ(chapter.url, 'al')) : (tyQ(chapter.url, 'pg') != '' ? 'https://ytmsout.radio.cn/web/appProgram/listByDate?date=' + urlencode(tyQ(chapter.url, 'd')) + '&broadcastId=' + urlencode(tyQ(chapter.url, 'st')) : 'https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=' + (tyQ(chapter.url, 'pc') == '' ? '0' : tyQ(chapter.url, 'pc')))",
+    "headers": {
+      "equipmentId": "0000",
+      "platformCode": "WEB",
+      "User-Agent": "Mozilla/5.0 (Linux; HarmonyOS) AppleWebKit/537.36 Mobile Safari/537.36",
+      "Referer": "https://www.radio.cn/",
+      "timestamp": "= tyStamp(chapter.url)",
+      "sign": "= tySign(tyQ(chapter.url, 'ep') != '' ? 'albumId=' + tyQ(chapter.url, 'al') + '&pageNo=0&pageSize=100' : (tyQ(chapter.url, 'pg') != '' ? 'broadcastId=' + tyQ(chapter.url, 'st') + '&date=' + tyQ(chapter.url, 'd') : 'categoryId=0&provinceCode=' + (tyQ(chapter.url, 'pc') == '' ? '0' : tyQ(chapter.url, 'pc'))), tyStamp(chapter.url))"
+    },
+    "audio": "= replace(tyQ(chapter.url, 'ep') != '' ? default(default(first(find(data.data.data, x => str(x.id) == str(tyQ(chapter.url, 'ep'))), {}).playUrlHigh, default(first(find(data.data.data, x => str(x.id) == str(tyQ(chapter.url, 'ep'))), {}).playUrlLow, ''))) : (tyQ(chapter.url, 'pg') != '' ? default(default(first(find(data.data, x => str(x.id) == str(tyQ(chapter.url, 'pg'))), {}).playUrlHigh, default(first(find(data.data, x => str(x.id) == str(tyQ(chapter.url, 'pg'))), {}).playUrlLow, ''))) : default(default(first(find(data.data, x => str(x.contentId) == str(tyQ(chapter.url, 'st')))), default(first(data.data), {})).mp3PlayUrlHigh, default(default(first(find(data.data, x => str(x.contentId) == str(tyQ(chapter.url, 'st')))), default(first(data.data), {})).playUrlMulti, default(default(first(find(data.data, x => str(x.contentId) == str(tyQ(chapter.url, 'st')))), default(first(data.data), {})).mp3PlayUrlLow, default(default(first(find(data.data, x => str(x.contentId) == str(tyQ(chapter.url, 'st')))), default(first(data.data), {})).playUrlLow, ''))))), '^http://', 'https://')"
+  },
+  "lib": "// 网上云听 · 公共函数（把原源里重复 3 次的省份三元链、46 次签名/时间戳收拢到这里）\nfn tyQ(u, name) {\n  return str(match(str(u), '[?&]' + str(name) + '=([^&#]*)', 1))\n}\nfn tyStamp(seed) {\n  return str(int(now() / 10000) * 10000 + (int(now() / 1000) + parseHex(substring(md5(str(seed)), 0, 4))) % 10000)\n}\nfn tySign(q, ts) {\n  return upper(md5(str(q) + '&timestamp=' + str(ts) + '&key=f0fc4c668392f9f9a447e48584c214ee'))\n}\n// 搜索词 → 省份代码（顺序敏感，与原源一致）\nfn tyPcCode(key) {\n  let k = str(key)\n  if (contains(k, '浙江')) { return '330000' }\n  if (contains(k, '云南')) { return '530000' }\n  if (contains(k, '新疆兵团')) { return '660000' }\n  if (contains(k, '新疆')) { return '650000' }\n  if (contains(k, '西藏')) { return '540000' }\n  if (contains(k, '四川')) { return '510000' }\n  if (contains(k, '上海')) { return '310000' }\n  if (contains(k, '陕西')) { return '610000' }\n  if (contains(k, '山西')) { return '140000' }\n  if (contains(k, '山东')) { return '370000' }\n  if (contains(k, '青海')) { return '630000' }\n  if (contains(k, '宁夏')) { return '640000' }\n  if (contains(k, '内蒙古')) { return '150000' }\n  if (contains(k, '辽宁')) { return '210000' }\n  if (contains(k, '江西')) { return '360000' }\n  if (contains(k, '江苏')) { return '320000' }\n  if (contains(k, '吉林')) { return '220000' }\n  if (contains(k, '黑龙江')) { return '230000' }\n  if (contains(k, '湖南')) { return '430000' }\n  if (contains(k, '湖北')) { return '420000' }\n  if (contains(k, '河南')) { return '410000' }\n  if (contains(k, '河北')) { return '130000' }\n  if (contains(k, '海南')) { return '460000' }\n  if (contains(k, '贵州')) { return '520000' }\n  if (contains(k, '广西')) { return '450000' }\n  if (contains(k, '广东')) { return '440000' }\n  if (contains(k, '甘肃')) { return '620000' }\n  if (contains(k, '福建')) { return '350000' }\n  if (contains(k, '重庆')) { return '500000' }\n  if (contains(k, '北京')) { return '110000' }\n  if (contains(k, '安徽')) { return '340000' }\n  if (contains(k, '中央台')) { return '0' }\n  return '0'\n}\n// URL 里的 provinceCode / pc → 省份名\nfn tyPcName(u) {\n  let c = tyQ(u, 'provinceCode')\n  if (c == '') { c = tyQ(u, 'pc') }\n  return lookup({'0': '中央台', '330000': '浙江', '530000': '云南', '660000': '新疆兵团', '650000': '新疆', '540000': '西藏', '510000': '四川', '310000': '上海', '610000': '陕西', '140000': '山西', '370000': '山东', '630000': '青海', '640000': '宁夏', '150000': '内蒙古', '210000': '辽宁', '360000': '江西', '320000': '江苏', '220000': '吉林', '230000': '黑龙江', '430000': '湖南', '420000': '湖北', '410000': '河南', '130000': '河北', '460000': '海南', '520000': '贵州', '450000': '广西', '440000': '广东', '620000': '甘肃', '350000': '福建', '500000': '重庆', '110000': '北京', '340000': '安徽'}, c, '中央广播电视总台')\n}\n// 详情页作者：专辑书固定总台，电台书按省份\nfn tyAuthorOf(u) {\n  if (tyQ(u, 'al') != '' && tyQ(u, 'st') == '') { return '中央广播电视总台' }\n  return tyPcName(u)\n}",
+  "enabled": true,
+  "enabledExplore": true,
+  "variable": ""
+}

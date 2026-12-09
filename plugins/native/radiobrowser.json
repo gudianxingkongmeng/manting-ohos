@@ -1,0 +1,78 @@
+{
+  "sourceFormat": "native-audio",
+  "version": 2,
+  "name": "RadioBrowser",
+  "url": "https://de1.api.radio-browser.info",
+  "group": "电台",
+  "type": "station",
+  "enabled": true,
+  "enabledExplore": true,
+  "comment": "RadioBrowser 公共电台库（原生源版）：纯 JSON REST，无 WebView 沙箱。搜索/分类直接调 /json/stations/*，url_resolved 就是可播直连流（含 m3u8）。隐藏坏台（hidebroken=true）。",
+  "headers": {
+    "User-Agent": "MantingFM/0.0.3 (HarmonyOS NEXT)",
+    "Accept": "application/json"
+  },
+  "search": {
+    "url": "{{source.url}}/json/stations/search?name={{urlencode(key)}}&limit=40&hidebroken=true&order=clickcount&reverse=true",
+    "list": "$[*]",
+    "fields": {
+      "name": "$.name",
+      "author": "= default(str($.country), '网络电台')",
+      "coverUrl": "$.favicon",
+      "intro": "= str($.tags)",
+      "status": "= default(str($.codec), '')",
+      "bookUrl": "$.url_resolved"
+    }
+  },
+  "explore": {
+    "menus": [
+      {
+        "title": "热门电台",
+        "url": "{{source.url}}/json/stations/topclick/40"
+      },
+      {
+        "title": "中国电台",
+        "url": "{{source.url}}/json/stations/search?countrycode=CN&limit=40&hidebroken=true&order=clickcount&reverse=true"
+      },
+      {
+        "title": "中文电台",
+        "url": "{{source.url}}/json/stations/search?language=chinese&limit=40&hidebroken=true&order=clickcount&reverse=true"
+      },
+      {
+        "title": "新闻",
+        "url": "{{source.url}}/json/stations/search?tag=news&limit=40&hidebroken=true&order=clickcount&reverse=true"
+      },
+      {
+        "title": "音乐",
+        "url": "{{source.url}}/json/stations/search?tag=music&limit=40&hidebroken=true&order=clickcount&reverse=true"
+      },
+      {
+        "title": "古典",
+        "url": "{{source.url}}/json/stations/search?tag=classical&limit=40&hidebroken=true&order=clickcount&reverse=true"
+      },
+      {
+        "title": "爵士",
+        "url": "{{source.url}}/json/stations/search?tag=jazz&limit=40&hidebroken=true&order=clickcount&reverse=true"
+      },
+      {
+        "title": "电子",
+        "url": "{{source.url}}/json/stations/search?tag=electronic&limit=40&hidebroken=true&order=clickcount&reverse=true"
+      }
+    ],
+    "list": "$[*]",
+    "fields": {
+      "name": "$.name",
+      "author": "= default(str($.country), '网络电台')",
+      "coverUrl": "$.favicon",
+      "intro": "= str($.tags)",
+      "status": "= default(str($.codec), '')",
+      "bookUrl": "$.url_resolved"
+    }
+  },
+  "content": {
+    "audio": "= chapter.url",
+    "mediaHeaders": {
+      "User-Agent": "MantingFM/0.0.3 (HarmonyOS NEXT)"
+    }
+  }
+}

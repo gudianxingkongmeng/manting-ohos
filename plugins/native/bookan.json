@@ -1,0 +1,80 @@
+{
+  "sourceFormat": "native",
+  "version": 1,
+  "name": "博看有声",
+  "url": "https://api.bookan.com.cn",
+  "group": "有声书",
+  "type": "audio",
+  "comment": "博看有声（图书馆数字资源）· 原生版。章节 file 字段直接是音频地址（content.audio = chapter.url 跳过请求）；分类和章节都支持翻页。",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  },
+  "search": {
+    "url": "= 'https://es.bookan.com.cn/api/v3/voice/book?instanceId=25304&keyword=' + urlencode(str(key)) + '&pageNum=' + str(page) + '&limitNum=20'",
+    "list": "$.data.list[*]",
+    "fields": {
+      "name": "$.name",
+      "bookUrl": "$.id",
+      "coverUrl": "= default(str($.cover), '')"
+    }
+  },
+  "explore": {
+    "menus": [
+      {
+        "title": "经典必读",
+        "url": "https://api.bookan.com.cn/voice/book/list?instance_id=25304&page={{page}}&category_id=1314&num=24"
+      },
+      {
+        "title": "国学经典",
+        "url": "https://api.bookan.com.cn/voice/book/list?instance_id=25304&page={{page}}&category_id=1320&num=24"
+      },
+      {
+        "title": "文学文艺",
+        "url": "https://api.bookan.com.cn/voice/book/list?instance_id=25304&page={{page}}&category_id=1306&num=24"
+      },
+      {
+        "title": "少年读物",
+        "url": "https://api.bookan.com.cn/voice/book/list?instance_id=25304&page={{page}}&category_id=1305&num=24"
+      },
+      {
+        "title": "儿童文学",
+        "url": "https://api.bookan.com.cn/voice/book/list?instance_id=25304&page={{page}}&category_id=1304&num=24"
+      },
+      {
+        "title": "心理哲学",
+        "url": "https://api.bookan.com.cn/voice/book/list?instance_id=25304&page={{page}}&category_id=1310&num=24"
+      },
+      {
+        "title": "历史小说",
+        "url": "https://api.bookan.com.cn/voice/book/list?instance_id=25304&page={{page}}&category_id=1312&num=24"
+      },
+      {
+        "title": "故事会",
+        "url": "https://api.bookan.com.cn/voice/book/list?instance_id=25304&page={{page}}&category_id=1303&num=24"
+      },
+      {
+        "title": "相声评书",
+        "url": "https://api.bookan.com.cn/voice/book/list?instance_id=25304&page={{page}}&category_id=1319&num=24"
+      }
+    ],
+    "list": "$.data.list[*]",
+    "fields": {
+      "name": "$.name",
+      "bookUrl": "$.id",
+      "coverUrl": "= default(str($.cover), '')",
+      "status": "= default(int($.total, 0), 0) > 0 ? ('共 ' + str(int($.total, 0)) + ' 章') : ''"
+    }
+  },
+  "toc": {
+    "url": "= 'https://api.bookan.com.cn/voice/album/units?album_id=' + book.bookUrl + '&page=' + str(page) + '&num=20&order=1'",
+    "nextUrl": "= 'https://api.bookan.com.cn/voice/album/units?album_id=' + book.bookUrl + '&page=' + str(page + 1) + '&num=20&order=1'",
+    "list": "$.data.list[*]",
+    "fields": {
+      "title": "$.title",
+      "url": "$.file"
+    }
+  },
+  "content": {
+    "audio": "= chapter.url"
+  }
+}

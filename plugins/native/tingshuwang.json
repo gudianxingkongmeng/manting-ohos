@@ -1,0 +1,82 @@
+{
+  "sourceFormat": "native",
+  "version": 1,
+  "name": "听书网",
+  "url": "https://m.tingshuwang.cc",
+  "group": "听书",
+  "type": "audio",
+  "enabled": true,
+  "enabledExplore": true,
+  "comment": "听书网（m.tingshuwang.cc）· 原生版。纯静态 HTML 站，音频直链（videourl），无登录/无 Cookie/无 CF。章节列表是倒序（最新在前），lib 里 reverse 成正序。部分章节站点文件缺失会播放失败。",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 Mobile Safari/537.36",
+    "Referer": "https://m.tingshuwang.cc/"
+  },
+  "lib": "fn tsChapters(raw) { let s = str(raw); let idx = indexOf(s, 'chapter-list-data'); if (idx > 0) { s = substring(s, idx); } let hrefs = matchAll(s, 'href=\"([^\"]+\\.html)\"', 1); let titles = matchAll(s, '<a[^>]*href=\"[^\"]+\\.html\"[^>]*>([^<]{1,80})</a>', 1); let n = len(hrefs) < len(titles) ? len(hrefs) : len(titles); let out = map(range(n), i => ({title: get(titles, i), url: get(hrefs, i)})); return reverse(out); }",
+  "explore": {
+    "menus": [
+      {
+        "title": "全部",
+        "url": "{{source.url}}/book/index.html"
+      },
+      {
+        "title": "连载",
+        "url": "{{source.url}}/book/lianzai/index.html"
+      },
+      {
+        "title": "完结",
+        "url": "{{source.url}}/book/wanjie/index.html"
+      },
+      {
+        "title": "玄幻武侠",
+        "url": "{{source.url}}/book/xuanhuanwuxia/index.html"
+      },
+      {
+        "title": "恐怖悬疑",
+        "url": "{{source.url}}/book/kongbuxuanyi/index.html"
+      },
+      {
+        "title": "都市言情",
+        "url": "{{source.url}}/book/dushiyanqing/index.html"
+      },
+      {
+        "title": "职场商战",
+        "url": "{{source.url}}/book/zhichangshangzhan/index.html"
+      },
+      {
+        "title": "推理小说",
+        "url": "{{source.url}}/book/tuilixiaoshuo/index.html"
+      },
+      {
+        "title": "军事历史",
+        "url": "{{source.url}}/book/junshilishi/index.html"
+      },
+      {
+        "title": "网游竞技",
+        "url": "{{source.url}}/book/wangyoujingji/index.html"
+      },
+      {
+        "title": "综艺娱乐",
+        "url": "{{source.url}}/book/zongyiyule/index.html"
+      }
+    ],
+    "list": "ul.m-book-list > li",
+    "fields": {
+      "name": "h5 a@text",
+      "bookUrl": "h5 a@href",
+      "coverUrl": ".cover img@src",
+      "author": ".author a@text",
+      "intro": "p.intro@text"
+    }
+  },
+  "toc": {
+    "list": "= tsChapters(str(body))",
+    "fields": {
+      "title": "$.title",
+      "url": "$.url"
+    }
+  },
+  "content": {
+    "audio": "= default(match(str(body), \"videourl\\s*:\\s*'([^']*)'\", 1), '')"
+  }
+}

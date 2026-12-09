@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "updated": "2026-12-09",
+  "desc": "漫听时光 · 推荐插件清单（远程版）。App 从本文件读取推荐源；url 指向本仓库 plugins/native/ 下的原生规则原文。清单内的源均已实测可用。",
+  "baseUrl": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/",
+  "plugins": [
+    {
+      "name": "有听网",
+      "description": "听书站点，分类 / 搜索 / 章节 / 播放全链路",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/youting.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "念音听书",
+      "description": "有声书站点，搜索直达章节，音频直链",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/nianyin.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "网上云听",
+      "description": "中央广播电视总台云听，电台与节目单",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/yunting.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "电台迷",
+      "description": "全国电台聚合，按省市分区浏览",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/diantaimi.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "RadioBrowser",
+      "description": "国际公共电台库，支持按名称搜索",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/radiobrowser.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "书音FM",
+      "description": "有声书站点，支持搜索与分类",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/shuyin.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "懒人听书",
+      "description": "老牌听书站点，书籍量大",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/lanren.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "听书网",
+      "description": "移动端听书站点，章节直链",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/tingshuwang.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "囧贼听书网",
+      "description": "有声小说站点，分类齐全",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/jiongzei.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "乐听吧",
+      "description": "评书 / 有声小说站点",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/leting8.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "单田芳评书网",
+      "description": "评书专题站点，单田芳作品合集",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/pingshu5.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "声音巴士",
+      "description": "广播剧 / 有声书社区",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/vbus.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "相声随身听",
+      "description": "相声 / 小品音频站点",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/xsmp3.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "云图有声",
+      "description": "云图数字有声图书馆",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/yuntu.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "博看有声",
+      "description": "博看网有声书接口",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/bookan.json",
+      "type": "native",
+      "version": "1"
+    },
+    {
+      "name": "全网听书电台",
+      "description": "内置电台清单（离线规则，不依赖站点）",
+      "url": "https://raw.githubusercontent.com/gudianxingkongmeng/manting-ohos/main/plugins/native/quanwangting.json",
+      "type": "native",
+      "version": "1"
+    }
+  ]
+}

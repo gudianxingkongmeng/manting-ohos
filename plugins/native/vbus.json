@@ -1,0 +1,46 @@
+{
+  "sourceFormat": "native",
+  "version": 1,
+  "name": "声音巴士",
+  "url": "https://vbus.cc",
+  "group": "播客",
+  "type": "audio",
+  "enabled": true,
+  "enabledExplore": true,
+  "comment": "声音巴士（vbus.cc）· 原生版。播客平台，每个节目一段音频。播放页 audio>source 指向跳转接口 /program/get-source/N（302 到真实音频），AVPlayer 播放时跟随跳转。已验证：分类3组/书列表(.program-list)/audio source 存在。",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+  },
+  "explore": {
+    "menus": [
+      {
+        "title": "推荐",
+        "url": "https://vbus.cc/recommend/1"
+      },
+      {
+        "title": "最新",
+        "url": "https://vbus.cc/new/1"
+      },
+      {
+        "title": "最热",
+        "url": "https://vbus.cc/hot/1"
+      }
+    ],
+    "list": ".program-list > li",
+    "fields": {
+      "name": "h3 a@text",
+      "bookUrl": "h3 a@href",
+      "author": ".program-meta a@text"
+    }
+  },
+  "toc": {
+    "list": "= map(range(1), i => ({title: \"音频\", url: book.bookUrl}))",
+    "fields": {
+      "title": "$.title",
+      "url": "$.url"
+    }
+  },
+  "content": {
+    "audio": "audio@src"
+  }
+}

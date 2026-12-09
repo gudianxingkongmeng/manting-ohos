@@ -1,0 +1,105 @@
+{
+  "sourceFormat": "native",
+  "version": 1,
+  "name": "书音FM",
+  "url": "https://m.mekui.com",
+  "loginUrl": "https://m.mekui.com/login",
+  "group": "听书",
+  "type": "audio",
+  "enabled": true,
+  "enabledExplore": true,
+  "comment": "书音FM（m.mekui.com）· 原生版。JSON 接口无需登录。播放：content.url 构造 MD5 签名请求（act=wapseries）→ 响应 data.SeriesUrl 跳转真实 CDN（AVPlayer 跟 302）。已 Node 全链路验证：12 大类/书列表/章节/签名播放 code=1。",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 Mobile Safari/537.36",
+    "Referer": "https://m.mekui.com/",
+    "Accept": "application/json, text/plain, */*"
+  },
+  "search": {
+    "url": "= \"https://m.mekui.com/ecmsapi/index.php?act=search&mod=movie&keyword=\" + urlencode(str(key)) + \"&page=\" + str(page) + \"&pagesize=20&classid=0\"",
+    "list": "$.data.list[*]",
+    "fields": {
+      "name": "$.title",
+      "bookUrl": "= \"https://m.mekui.com/album-\" + str($.classid) + \"-\" + str($.id) + \".html\"",
+      "coverUrl": "= default(str($.titlepic), \"\")",
+      "author": "= default(str($.player), \"\")",
+      "intro": "= default(str($.moviesay), \"\")"
+    }
+  },
+  "explore": {
+    "menus": [
+      {
+        "title": "有声小说",
+        "url": "https://m.mekui.com/ecmsapi/index.php?act=list&mod=movie&classid=28&page={{page}}&pagesize=20&sort=onclick+desc"
+      },
+      {
+        "title": "广播剧",
+        "url": "https://m.mekui.com/ecmsapi/index.php?act=list&mod=movie&classid=29&page={{page}}&pagesize=20&sort=onclick+desc"
+      },
+      {
+        "title": "评书",
+        "url": "https://m.mekui.com/ecmsapi/index.php?act=list&mod=movie&classid=30&page={{page}}&pagesize=20&sort=onclick+desc"
+      },
+      {
+        "title": "百家讲坛",
+        "url": "https://m.mekui.com/ecmsapi/index.php?act=list&mod=movie&classid=31&page={{page}}&pagesize=20&sort=onclick+desc"
+      },
+      {
+        "title": "养生",
+        "url": "https://m.mekui.com/ecmsapi/index.php?act=list&mod=movie&classid=34&page={{page}}&pagesize=20&sort=onclick+desc"
+      },
+      {
+        "title": "娱乐",
+        "url": "https://m.mekui.com/ecmsapi/index.php?act=list&mod=movie&classid=35&page={{page}}&pagesize=20&sort=onclick+desc"
+      },
+      {
+        "title": "粤语",
+        "url": "https://m.mekui.com/ecmsapi/index.php?act=list&mod=movie&classid=59&page={{page}}&pagesize=20&sort=onclick+desc"
+      },
+      {
+        "title": "车载专区",
+        "url": "https://m.mekui.com/ecmsapi/index.php?act=list&mod=movie&classid=66&page={{page}}&pagesize=20&sort=onclick+desc"
+      },
+      {
+        "title": "戏曲",
+        "url": "https://m.mekui.com/ecmsapi/index.php?act=list&mod=movie&classid=81&page={{page}}&pagesize=20&sort=onclick+desc"
+      },
+      {
+        "title": "相声小品",
+        "url": "https://m.mekui.com/ecmsapi/index.php?act=list&mod=movie&classid=91&page={{page}}&pagesize=20&sort=onclick+desc"
+      },
+      {
+        "title": "音乐",
+        "url": "https://m.mekui.com/ecmsapi/index.php?act=list&mod=movie&classid=98&page={{page}}&pagesize=20&sort=onclick+desc"
+      },
+      {
+        "title": "儿童",
+        "url": "https://m.mekui.com/ecmsapi/index.php?act=list&mod=movie&classid=100&page={{page}}&pagesize=20&sort=onclick+desc"
+      }
+    ],
+    "list": "$.data.list[*]",
+    "fields": {
+      "name": "$.title",
+      "bookUrl": "= \"https://m.mekui.com/album-\" + str($.classid) + \"-\" + str($.id) + \".html\"",
+      "coverUrl": "= default(str($.titlepic), \"\")",
+      "author": "= default(str($.player), \"\")",
+      "intro": "= default(str($.moviesay), \"\")"
+    }
+  },
+  "toc": {
+    "url": "= \"https://m.mekui.com/ecmsapi/index.php?mod=movie&act=movielist&id=\" + match(str(book.bookUrl), \"-(\\\\d+)\\\\.html\", 1) + \"&pagesize=500&page=\" + str(page)",
+    "list": "$.data.moielist[*]",
+    "fields": {
+      "title": "$.title",
+      "url": "= \"https://m.mekui.com/audio-\" + match(str(book.bookUrl), \"album-(\\\\d+)-\", 1) + \"-\" + match(str(book.bookUrl), \"-(\\\\d+)\\\\.html\", 1) + \"-\" + str($.id) + \".html\"",
+      "isFree": "= (str($.control) == \"0\" && str($.level) == \"0\" && str($.ofen) == \"0\")"
+    }
+  },
+  "content": {
+    "url": "= \"https://m.mekui.com/ecmsapi/index.php?act=wapseries&mod=movie&id=\" + match(str(chapter.url), \"audio-(\\d+)-\", 1) + \"&movieId=\" + match(str(chapter.url), \"audio-\\d+-\\d+-(\\d+)\\\\.html\", 1) + \"&t=\" + str(int(now() / 1000)) + \"&token=\" + md5(\"act=wapseries&id=\" + match(str(chapter.url), \"audio-(\\d+)-\", 1) + \"&mod=movie&movieId=\" + match(str(chapter.url), \"audio-\\d+-\\d+-(\\d+)\\\\.html\", 1) + \"&t=\" + str(int(now() / 1000)) + \"&token=056a308c515e16b2fe5a5c631319339cbc60a8ee0e03d016\")",
+    "followUrl": "= default($.data.SeriesUrl, default(first(default($.data.signed_urls, [])), \"\"))",
+    "audio": "= str(baseUrl)",
+    "mediaHeaders": {
+      "Referer": "https://m.mekui.com/"
+    }
+  }
+}
